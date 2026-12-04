@@ -27,9 +27,10 @@ delayedAssign(CPLEX_SOLVER,  CPLEX_QP_Solver(),   assign.env = SOLVER_MAP_QP)
 delayedAssign(HIGHS_SOLVER,  HiGHS_QP_Solver(),   assign.env = SOLVER_MAP_QP)
 delayedAssign(PIQP_SOLVER,   PIQP_QP_Solver(),    assign.env = SOLVER_MAP_QP)
 delayedAssign(XPRESS_SOLVER, XPRESS_QP_Solver(),  assign.env = SOLVER_MAP_QP)
+delayedAssign(COPT_SOLVER,   COPT_QP_Solver(),    assign.env = SOLVER_MAP_QP)
 
 ## CVXPY SOURCE: defines.py:80-84,92 -- QP_SOLVERS is the SOLVER_MAP_QP order.
-QP_SOLVER_PREFERENCE <- c(OSQP_SOLVER, GUROBI_SOLVER, CPLEX_SOLVER, XPRESS_SOLVER, HIGHS_SOLVER, PIQP_SOLVER)
+QP_SOLVER_PREFERENCE <- c(OSQP_SOLVER, GUROBI_SOLVER, CPLEX_SOLVER, XPRESS_SOLVER, HIGHS_SOLVER, PIQP_SOLVER, COPT_SOLVER)
 
 ## Conic solver preference order (matches CVXPY defines.py CONIC_SOLVERS)
 ## Lazy-init via delayedAssign: solver objects constructed on first access.
@@ -47,6 +48,7 @@ delayedAssign(ECOS_BB_SOLVER,  ECOS_BB_Solver(),        assign.env = SOLVER_MAP_
 delayedAssign(CVXOPT_SOLVER,   CVXOPT_Solver(),         assign.env = SOLVER_MAP_CONIC)
 delayedAssign(SCIP_SOLVER,     SCIP_Solver(),           assign.env = SOLVER_MAP_CONIC)
 delayedAssign(XPRESS_SOLVER,   XPRESS_Conic_Solver(),   assign.env = SOLVER_MAP_CONIC)
+delayedAssign(COPT_SOLVER,     COPT_Conic_Solver(),     assign.env = SOLVER_MAP_CONIC)
 delayedAssign(DIFFCP_SOLVER,   DIFFCP_Solver(),         assign.env = SOLVER_MAP_CONIC)
 
 ## CVXPY SOURCE: defines.py:71-78,91 -- CONIC_SOLVERS is the SOLVER_MAP_CONIC
@@ -58,9 +60,9 @@ delayedAssign(DIFFCP_SOLVER,   DIFFCP_Solver(),         assign.env = SOLVER_MAP_
 ## reached only through `requires_grad = TRUE`.
 CONIC_SOLVER_PREFERENCE <- c(MOSEK_SOLVER, CLARABEL_SOLVER, SCS_SOLVER,
                               ECOS_SOLVER, CPLEX_SOLVER, GUROBI_SOLVER,
-                              GLPK_SOLVER, GLPK_MI_SOLVER, CVXOPT_SOLVER,
-                              XPRESS_SOLVER, DIFFCP_SOLVER, SCIP_SOLVER,
-                              HIGHS_SOLVER, ECOS_BB_SOLVER)
+                              COPT_SOLVER, GLPK_SOLVER, GLPK_MI_SOLVER,
+                              CVXOPT_SOLVER, XPRESS_SOLVER, DIFFCP_SOLVER,
+                              SCIP_SOLVER, HIGHS_SOLVER, ECOS_BB_SOLVER)
 
 ## Package names for solver availability checks
 .SOLVER_PACKAGES <- list(
@@ -70,6 +72,7 @@ CONIC_SOLVER_PREFERENCE <- c(MOSEK_SOLVER, CLARABEL_SOLVER, SCS_SOLVER,
   HIGHS    = "highs",
   MOSEK    = "Rmosek",
   GUROBI   = "gurobi",
+  COPT     = "coptr",
   GLPK     = "Rglpk",
   GLPK_MI  = "Rglpk",
   ECOS     = "ECOSolveR",
@@ -450,7 +453,7 @@ method(print, SolvingChain) <- function(x, ...) {
 ## solvers CVXR has. Read by `pick_default_solver` (problem_form.R; tried
 ## first unless the opt-out is set) and `.fallback_solver` (always skipped).
 .COMMERCIAL_CONIC_SOLVERS <- c(MOSEK_SOLVER, GUROBI_SOLVER, CPLEX_SOLVER,
-                               XPRESS_SOLVER)
+                               XPRESS_SOLVER, COPT_SOLVER)
 
 # -- resolve_and_build_chain --------------------------------------
 ## The enforce_dpp refusal (CVXPY: raise DPPError(DPP_ERROR_MSG),

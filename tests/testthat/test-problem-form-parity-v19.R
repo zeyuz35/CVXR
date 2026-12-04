@@ -14,7 +14,7 @@ problem_form_chain_solver <- function(prob, solver = NULL, gp = FALSE) {
 }
 
 problem_form_is_commercial_solver <- function(solver) {
-  solver %in% c("MOSEK", "GUROBI", "CPLEX", "XPRESS")
+  solver %in% c("MOSEK", "GUROBI", "CPLEX", "XPRESS", "COPT")
 }
 
 problem_form_expect_solver <- function(actual, expected) {
@@ -307,7 +307,7 @@ test_that("the fallback solver tries each name's conic interface first", {
   prob <- Problem(Minimize(sum_squares(x - 1)), list(x >= 0))
   problem_form_with_solvers(
     c("CLARABEL", "OSQP", "SCS", "HIGHS", "SCIP", "MOSEK", "GUROBI", "CPLEX",
-      "XPRESS"), TRUE, {
+      "XPRESS", "COPT"), TRUE, {
       expect_warning(val <- psolve(prob), "default solvers are not available")
       expect_equal(solver_stats(prob)@solver_name, "ECOS")
       expect_equal(val, 0, tolerance = 1e-6)
@@ -353,7 +353,7 @@ test_that("an MIQP is solved by SCIP, by default and when named", {
 ## measured equal to CVXPY 1.9.3 on all four (docsreg_9204/d6_duals.{R,py}).
 ## @cvxpy NONE
 test_that("a named solver with both interfaces takes an LP through its conic interface", {
-  for (sv in c("HIGHS", "GUROBI", "CPLEX", "XPRESS")) {
+  for (sv in c("HIGHS", "GUROBI", "CPLEX", "XPRESS", "COPT")) {
     if (!CVXR:::.solver_package_available(sv)) next
     x <- Variable(3)
     c2 <- sum(x) == 4
@@ -378,7 +378,7 @@ test_that("a named solver with both interfaces takes an LP through its conic int
 test_that("use_quad_obj = FALSE keeps a QP solver out of the selection", {
   x <- Variable(2)
   qp <- Problem(Minimize(sum_squares(x - 1)), list(x >= 0))
-  problem_form_with_solvers(c("MOSEK", "GUROBI", "CPLEX", "XPRESS"), TRUE, {
+  problem_form_with_solvers(c("MOSEK", "GUROBI", "CPLEX", "XPRESS", "COPT"), TRUE, {
     expect_equal(psolve(qp, use_quad_obj = FALSE), 0, tolerance = 1e-6)
     expect_equal(solver_stats(qp)@solver_name, "CLARABEL")
   })

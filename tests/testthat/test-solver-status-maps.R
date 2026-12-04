@@ -169,3 +169,25 @@ test_that("MOSEK accept_unknown does not disturb an ordinary solve", {
                2, tolerance = 1e-6)
   expect_equal(status(prob), "optimal")
 })
+
+## ---------------------------------------------------------------------------
+## COPT
+## ---------------------------------------------------------------------------
+
+test_that("the COPT status map covers every coptr Status.label() code", {
+  m <- CVXR:::COPT_STATUS_MAP
+  expect_equal(m[["OPTIMAL"]],          "optimal")
+  expect_equal(m[["INFEASIBLE"]],       "infeasible")
+  expect_equal(m[["UNBOUNDED"]],        "unbounded")
+  expect_equal(m[["INF_OR_UNB"]],       "infeasible_or_unbounded")
+  expect_equal(m[["IMPRECISE"]],        "optimal_inaccurate")
+  expect_equal(m[["LOCAL_OPTIMAL"]],    "optimal")
+  expect_equal(m[["LOCAL_INFEASIBLE"]], "infeasible")
+  for (k in c("NODELIMIT", "TIMEOUT", "ITERLIMIT", "INTERRUPTED")) {
+    expect_equal(m[[k]], "user_limit", label = paste("COPT", k))
+  }
+  for (k in c("NUMERICAL", "UNSTARTED", "UNFINISHED")) {
+    expect_equal(m[[k]], "solver_error", label = paste("COPT", k))
+  }
+  expect_length(m, 14L)
+})

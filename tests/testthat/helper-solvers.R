@@ -9,7 +9,7 @@ require_solver <- function(solver_name) {
 }
 
 ## Solvers CVXR does NOT Import. Imports: clarabel, highs, osqp, scs.
-.NON_IMPORTS_SOLVERS <- c("MOSEK", "GUROBI", "CPLEX", "SCIP", "XPRESS",
+.NON_IMPORTS_SOLVERS <- c("MOSEK", "GUROBI", "CPLEX", "SCIP", "XPRESS", "COPT",
                           "GLPK", "GLPK_MI", "ECOS", "ECOS_BB", "CVXOPT",
                           "PIQP")
 

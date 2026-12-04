@@ -443,6 +443,12 @@ UPPER_BOUNDS <- "upper_bounds"
     feastol  = list(name = "FEASTOL",      value = 1e-6),
     reltol   = list(name = "BARGAPTARGET", value = 1e-9),
     num_iter = list(name = "LPITERLIMIT",  value = 2147483647L)
+  ),
+  COPT = list(
+    feastol  = list(name = "FeasTol",      value = 1e-6),
+    reltol   = list(name = "RelGap",       value = 1e-4),
+    abstol   = list(name = "AbsGap",       value = 1e-6),
+    num_iter = list(name = "BarIterLimit", value = 500L)
   )
   ## GLPK, GLPK_MI: no standard parameter mappings
 )

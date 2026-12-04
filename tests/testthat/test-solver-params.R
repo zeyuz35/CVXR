@@ -162,6 +162,24 @@ test_that("solver_default_param() is exported and has expected structure", {
 })
 
 ## @cvxpy NONE
+test_that("standard names translate to COPT native names and native wins", {
+  opts <- CVXR:::.build_solver_params(
+    "COPT",
+    solver_opts(feastol = 1e-3, reltol = 1e-4, abstol = 1e-5, num_iter = 200L)
+  )
+  expect_equal(opts$FeasTol, 1e-3)
+  expect_equal(opts$RelGap, 1e-4)
+  expect_equal(opts$AbsGap, 1e-5)
+  expect_equal(opts$BarIterLimit, 200L)
+
+  opts2 <- CVXR:::.build_solver_params(
+    "COPT",
+    solver_opts(feastol = 1e-3, FeasTol = 1e-7)
+  )
+  expect_equal(opts2$FeasTol, 1e-7)
+})
+
+## @cvxpy NONE
 test_that(".apply_std_params is gone -- one translation path only", {
   expect_false(exists(".apply_std_params", envir = asNamespace("CVXR")))
 })
